@@ -26,7 +26,7 @@ public class MyService {
     }
     public int calculateRiskScore(MissionEvent event){
         return switch(event.getType()){
-            case EVA->event.getBasePoints() - 3 - event.getDay();
+            case EVA->event.getBasePoints() + 2 * event.getDay();
             case SCIENCE->event.getBasePoints() +  event.getDay() % 4;
             case MEDICAL -> event.getBasePoints() - 2 * event.getDay() % 3;
             case COMMUNICATION-> event.getBasePoints() + 5;
