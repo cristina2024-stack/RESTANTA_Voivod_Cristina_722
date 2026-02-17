@@ -3,6 +3,7 @@ package org.example.res_voivod_cristina_722;
 import org.example.res_voivod_cristina_722.Repository.AstronautRepository;
 import org.example.res_voivod_cristina_722.Repository.MissionEventRepository;
 import org.example.res_voivod_cristina_722.Repository.SupplyRepository;
+import org.example.res_voivod_cristina_722.Service.MyService;
 import org.example.res_voivod_cristina_722.mODEL.Astronaut;
 import org.example.res_voivod_cristina_722.mODEL.MissionEvent;
 import org.example.res_voivod_cristina_722.mODEL.Supply;
@@ -20,10 +21,20 @@ public class Main {
             System.out.println(supplies.size());
             System.out.println(events.size());
 
-
+            System.out.println("Cerinta 2");
             astronauts.forEach(System.out::println);
+            MyService s = new MyService();
+             List<Astronaut>as = s.filterBySpaceCraft(astronauts, "Orion");
+             as.forEach(System.out::println);
+             System.out.println("Cerinta 3");
+             List<Astronaut>astr = s.sortByExperience(astronauts);
+             astr.forEach(System.out::println);
+             s.saveToFile(astr);
+            events.stream().limit(5).map(e->"Event" + "<" + e.getId() + "> " + "< " + e.getBasePoints() + " >" + "->" + "<" + s.calculateRiskScore(e) + ">").forEach(System.out::println);
+
         } catch (Exception e) {
             e.printStackTrace();
         }
+
     }
 }
